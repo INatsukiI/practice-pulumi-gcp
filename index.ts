@@ -1,8 +1,9 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as gcp from "@pulumi/gcp";
 
+const project = gcp.config.project;
 const functionBucket = new gcp.storage.Bucket("fn-bucket", {
-    name: `function-bucket`,
+    name: `${project}-function-bucket`,
     location: "ASIA-NORTHEAST1",
 });
 const functionObject = new gcp.storage.BucketObject("fn-object", {
